@@ -1,0 +1,79 @@
+/* Container */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.user-table thead {
+  background: #f5f7fa;
+}
+
+.user-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* Rows */
+.user-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.user-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Role Badge */
+.role-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef2ff;
+  display: inline-block;
+}
+
+/* Select */
+.role-select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-right: 8px;
+  min-width: 120px;
+}
+
+/* Update Button */
+.update-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  background: #2563eb;
+  transition: 0.2s;
+}
+
+.update-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .user-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .role-select {
+    margin-bottom: 8px;
+  }
+}

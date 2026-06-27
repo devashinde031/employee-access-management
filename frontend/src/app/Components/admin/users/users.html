@@ -1,0 +1,60 @@
+<p>Total Users: {{ users.length }}</p>
+<table class="user-table">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <!-- <th>Change Role</th> -->
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for(user of users; track user.id){
+
+      <tr>
+
+        <td>{{user.id}}</td>
+
+        <td>{{user.name}}</td>
+
+        <td>{{user.email}}</td>
+
+        <td>
+          <span class="role-badge">
+            {{user.role}}
+          </span>
+        </td>
+
+        <!-- <td>
+
+          <select
+            class="role-select"
+            #roleSelect>
+
+            <option value="ADMIN">ADMIN</option>
+            <option value="MANAGER">MANAGER</option>
+            <option value="EMPLOYEE">EMPLOYEE</option>
+
+          </select>
+
+          <button
+            class="update-btn"
+            (click)="changeRole(user.id, roleSelect.value)">
+
+            Update
+
+          </button>
+
+        </td> -->
+
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>

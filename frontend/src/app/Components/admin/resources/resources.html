@@ -1,0 +1,165 @@
+<div class="container">
+
+  <!-- CREATE BUTTON -->
+
+  @if(isAdminOrManager() && !showForm) {
+
+    <button
+      class="create-btn"
+      (click)="openCreateForm()">
+
+      Create Resource
+
+    </button>
+
+  }
+
+  <!-- FORM -->
+
+  @if(showForm && isAdminOrManager()) {
+
+    <div class="resource-form">
+
+      <h3>
+        {{ isEditMode ? 'Update Resource' : 'Create Resource' }}
+      </h3>
+
+      <select [(ngModel)]="resource.assignedUserId">
+
+        <option [ngValue]="null">
+          Select User
+        </option>
+
+        @for(user of users; track user.id) {
+
+          <option [value]="user.id">
+            {{ user.name }} - {{ user.role }}
+          </option>
+
+        }
+
+      </select>
+
+      <input
+        type="text"
+        placeholder="Title"
+        [(ngModel)]="resource.title">
+
+      <input
+        type="text"
+        placeholder="Description"
+        [(ngModel)]="resource.description">
+
+      <textarea
+        placeholder="Content"
+        [(ngModel)]="resource.content">
+      </textarea>
+
+      <div class="button-group">
+
+        <button
+          class="save-btn"
+          (click)="saveResource()">
+
+          {{ isEditMode ? 'Update' : 'Save' }}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          type="button"
+          (click)="cancelForm()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- RESOURCE TABLE -->
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>ID</th>
+
+        <th>Title</th>
+
+        <th>Description</th>
+
+        <th>Content</th>
+
+        <th>Assigned User</th>
+
+        @if(isAdminOrManager()) {
+
+          <th>Actions</th>
+
+        }
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(r of resources; track r.id) {
+
+        <tr>
+
+          <td>{{ r.id }}</td>
+
+          <td>{{ r.title }}</td>
+
+          <td>{{ r.description }}</td>
+
+          <td>{{ r.content }}</td>
+
+          <td>
+            {{ r.assignedUserName }}
+          </td>
+
+          @if(isAdminOrManager()) {
+
+            <td>
+
+              <button
+                class="edit-btn"
+                (click)="editResource(r)">
+
+                Edit
+
+              </button>
+
+              @if(hasRole('ADMIN')) {
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteResource(r.id)">
+
+                  Delete
+
+                </button>
+
+              }
+
+            </td>
+
+          }
+
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,55 @@
+<div class="welcome-card">
+
+  <div>
+
+     <h1>Welcome {{name}}</h1>
+
+@if(role === 'ADMIN'){
+
+  <p>
+    Manage Users, Roles, Resources and Assignments
+  </p>
+
+}
+
+@if(role === 'MANAGER'){
+
+  <p>
+    Manage and Assign Resources
+  </p>
+
+}
+
+@if(role === 'EMPLOYEE'){
+
+  <p>
+    View Assigned Resources
+  </p>
+
+}
+  </div>
+
+  <img
+  src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+  width="220">
+
+</div>
+
+<div class="cards">
+
+  <div class="card">
+    <h2>120</h2>
+    <p>Total Users</p>
+  </div>
+
+  <div class="card">
+    <h2>85</h2>
+    <p>Total Resources</p>
+  </div>
+
+  <div class="card">
+    <h2>210</h2>
+    <p>Assignments</p>
+  </div>
+
+</div>

@@ -1,0 +1,40 @@
+<div class="sidebar">
+
+  <h2>EAMS</h2>
+  <div class="top-bar">
+
+  <div class="spacer"></div>
+
+  <button class="back-btn" (click)="goBack()">
+    ⬅ Back
+  </button>
+
+</div>
+  <ul>
+  
+  <!--       -->
+
+  @if (hasRole('ADMIN')) {
+     <li (click)="goTo('/admin/ManageRole')">
+      Manage Role
+   </li>
+  }
+
+  @if (isAdminOrManager()) {
+     <li (click)="goTo('/admin/users')">
+      Users
+   </li>
+    <li (click)="goTo('/admin/resources')">
+      Resources
+   </li>
+  }
+
+  @if (hasRole('EMPLOYEE')) {
+     <li (click)="goTo('employee/resources')">
+     My Resources
+   </li>
+  }
+
+</ul>
+
+</div>
